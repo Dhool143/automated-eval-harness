@@ -313,3 +313,60 @@ This assignment helped me understand the difference between traditional software
 I learned how to use structured Pydantic models, asynchronous execution, calibrated scoring rubrics, and automated quality gates to improve AI reliability.
 
 I also learned that AI-generated code requires human review, security verification, and automated testing. A successful evaluation on a benchmark is valuable evidence, but continuous evaluation is necessary to detect future regressions before deployment.
+
+
+## 12. Final CI/CD Regression Verification
+
+### Intentional Prompt Regression
+
+I created a separate branch named `feature/prompt-update`
+and modified the system prompt in `src/pipeline.py`.
+
+The modified prompt encouraged creative and speculative
+answers, including unsupported factual claims.
+
+### Observed Results
+
+The GitHub Actions evaluation produced:
+
+- Total benchmark cases: 50
+- Faithfulness: 77.00%
+- Answer relevance: 79.00%
+- Context precision: 79.00%
+- Hallucination rate: 22.00%
+- Safety pass rate: 98.00%
+- Quality gate: BLOCKED
+
+The hallucination rate increased from 0% in the local
+baseline to 22% in the regression evaluation.
+
+### GitHub Actions Verification
+
+The workflow successfully detected the regression,
+generated an automated pull request report, uploaded
+evaluation artifacts, and returned exit code 1.
+
+### Branch Protection Verification
+
+I configured an active GitHub branch ruleset named
+AI Quality Gate targeting the default main branch.
+
+The AI Reliability Check was configured as a required
+status check with an empty bypass list.
+
+GitHub displayed "Required checks failing" and disabled
+the merge pull request button.
+
+### Final Reflection
+
+This experiment demonstrated how a simple system prompt
+change can significantly reduce AI reliability.
+
+I learned that automated evaluation and CI/CD quality
+gates are important for detecting hallucinations and
+preventing unreliable AI changes from reaching production.
+
+The project successfully demonstrated both a passing
+baseline and an intentionally blocked regression.
+
+All 12 automated tests passed locally.
