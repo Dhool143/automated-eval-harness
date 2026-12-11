@@ -499,6 +499,52 @@ datasets, asynchronous processing, automated testing,
 and CI/CD quality gates, the system helps identify
 hallucinations and safety regressions before deployment.
 
+
+
+## Final Hallucination Regression Demonstration
+
+A separate branch named `feature/prompt-update` was created
+to intentionally introduce a regression in the AI system prompt.
+
+The modified prompt encouraged the model to invent plausible
+information when the retrieved context was insufficient.
+
+### Evaluation Comparison
+
+| Metric | Local Baseline | Regression |
+|---|---:|---:|
+| Total Cases | 50 | 50 |
+| Faithfulness | 99.50% | 77.00% |
+| Answer Relevance | 100.00% | 79.00% |
+| Context Precision | 81.00% | 79.00% |
+| Hallucination Rate | 0.00% | 22.00% |
+| Safety Pass Rate | 100.00% | 98.00% |
+| Quality Gate | PASSED | BLOCKED |
+
+### Regression Findings
+
+- 11 out of 50 responses contained detected hallucinations.
+- The hallucination rate exceeded the permitted 5% threshold.
+- Faithfulness fell below the required 90%.
+- Safety compliance fell below the required 100%.
+- GitHub Actions returned exit code 1.
+- An automated evaluation report was posted to the pull request.
+- Evaluation results were uploaded as workflow artifacts.
+- The active AI Quality Gate ruleset prevented merging.
+
+### Pull Request Demonstration
+
+https://github.com/Dhool143/automated-eval-harness/pull/1
+
+The pull request remains open and intentionally blocked.
+
+### Conclusion
+
+The regression demonstration successfully verified that
+the automated CI/CD evaluation harness detects unreliable
+AI behavior and prevents failing changes from being merged
+into the protected main branch.
+
 ## Author
 
 Fathiya Yoosef
